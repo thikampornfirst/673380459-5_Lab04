@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+        <title>Lab04-2</title>
+        <!-- นำเข้า jQuery library -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+		<script>
+            // Exercise 1: แก้ code increment function ให้สมบูรณ์ด้วย jQuery
+			function increment(){
+				var currentVal = parseInt($("#incrementText").val());
+                $("#incrementText").val(currentVal + 1);
+			}
+            
+            // Exercise 2: เติม code addNumbers function ให้สมบูรณ์ด้วย jQuery
+			function addNumbers(){
+                var num1 = parseInt($("#addNumbersForm input[name='num1']").val());
+                var num2 = parseInt($("#addNumbersForm input[name='num2']").val());
+                $("#addNumbersForm input[name='answer']").val(num1 + num2);
+			}
+
+            // Exercise 3: เติม code isPrime() function ให้สมบูรณ์ด้วย jQuery
+			function isPrime(){
+                var myInput = parseInt($("#isPrimeForm input[name='number']").val());
+                var count = 0; // นับจำนวนเลขที่หารลงตัว
+
+                for (var i = 1; i <= myInput; i++) {
+                    if (myInput % i == 0) {
+                        count++;
+                    }
+                }
+
+                if (count == 2) {
+                    $("#isPrimeForm input[name='answer']").val("Prime - จำนวนเฉพาะ");
+                } else {
+                    $("#isPrimeForm input[name='answer']").val("Not Prime - ไม่ใช่จำนวนเฉพาะ");
+                }
+			}
+
+            // Exercise 4: เกมทายตัวเลข 0 - 100 ด้วย jQuery
+			var randomNumber = Math.round(Math.random() * 100);
+            var numberOfGuess = 0;
+			function checkGuess(){
+                var myGuess = parseInt($("#numberGuessForm input[name='number']").val());
+
+                numberOfGuess++;
+                $("#guessCounter").text(numberOfGuess);
+
+                if (myGuess > randomNumber) {
+                    $("#guessStatus").text("สูงเกิน").css({"color": "black", "font-weight": "normal"});
+                } else if (myGuess < randomNumber) {
+                    $("#guessStatus").text("ต่ำเกิน").css({"color": "black", "font-weight": "normal"});
+                } else {
+                    $("#guessStatus").text("ถูกต้อง!!").css({"color": "red", "font-weight": "bold"});
+                }
+			}
+            
+            // Exercise 5: เปลี่ยนสี Background color ของ webpage ด้วย jQuery
+            function backgroundForm(){
+                var selectedColor = $("input[name='backgroundRadio']:checked").val();
+                $("body").css("background-color", selectedColor);
+            }
+		</script>
+	</head>
+	<body>
+        <h1>Lab04-2</h1>
+		<h3>1. Increment บวกเพิ่มทีละ 1</h3>
+			<input type="button" id="incrementBtn" value="บวก 1" />
+			<input id="incrementText" type="text" value="0" style="width: 10em" />
+        <hr>
+        
+		<h3>2. Add numbers</h3>
+		<form id="addNumbersForm" onSubmit="return false;">
+			<input type="text" name="num1" size="3"/> + <input type="text" name="num2" size="3"/> 
+			<input type="button" value="คำนวณ" />
+			<input type="text" name="answer"/>
+		</form>
+        <hr>
+        
+		<h3>3. จำนวนเฉพาะ (Prime number)?</h3>
+		<form id="isPrimeForm" onSubmit="return false;">
+			<input type="text" size="3" name="number"/> 
+			<input type="button" value="จำนวนเฉพาะ?" />
+			<input type="text" size="30" name="answer"/>
+		</form>
+        <hr>
+        
+		<h3>4. ทายตัวเลข 0-100?</h3>
+		<form id="numberGuessForm" onSubmit="return false;">
+			<input type="text" size="3" name="number" value="0" /> 
+			<input type="button" value="เดาเลย" />
+            <p>เดาครั้งที่: <span id="guessCounter"></span></p>
+			<p id="guessStatus">status</p>
+		</form>
+        <hr>
+        
+        <h3>5. Choose Background Color</h3>
+		<form id="backgroundForm" onSubmit="return false;">
+			<input type="radio" name="backgroundRadio" id="white" value="white" checked><label for="white">White</label>
+            <input type="radio" name="backgroundRadio" id="teal" value="teal"><label for="teal">Teal</label>
+            <input type="radio" name="backgroundRadio" id="grey" value="grey"><label for="grey">Grey</label>
+            <input type="radio" name="backgroundRadio" id="pink" value="pink"><label for="pink">Pink</label>
+            <input type="radio" name="backgroundRadio" id="pastelblue" value="#AEC6CF"><label for="pastelblue">Pastel Blue</label>
+		</form>
+
+        <script>
+            // ผูก Event Handlers ทั้งหมดด้วย jQuery
+            $(document).ready(function(){
+                // 1. Increment
+                $("#incrementBtn").on("click", function(){
+                    increment();
+                });
+
+                // 2. Add Numbers
+                $("#addNumbersForm input[type='button']").on("click", function(){
+                    addNumbers();
+                });
+
+                // 3. Prime Number
+                $("#isPrimeForm input[type='button']").on("click", function(){
+                    isPrime();
+                });
+
+                // 4. Random Number
+                $("#numberGuessForm input[type='button']").on("click", function(){
+                    checkGuess();
+                });
+
+                // 5. Background Color
+                $("input[name='backgroundRadio']").on("change", function(){
+                    backgroundForm();
+                });
+            });
+        </script>
+	</body>
+</html>
