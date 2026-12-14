@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+	<head>
+        <meta charset="utf-8">
+		<title>Lab04-1</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	</head>
+	<body>
+		<div id="col1">
+			<p>DOM Example</p>
+		</div>
+		<div id="col2">
+			<ul id="colorlist">
+				<li>Red</li>
+				<li>Green</li>
+				<li>Blue</li>
+				<li>Yellow</li>
+				<li>Grey</li>
+				<li>Black</li>
+			</ul>
+			<ol id="animallist">
+				<li>Dog</li>
+				<li>Cat</li>
+			</ol>
+		</div>
+        
+        <button id="changeBtn">Change!</button>
+        
+        <script>
+            $(document).ready(function() {
+                $("#changeBtn").on("click", function() {
+                    // 1. เปลี่ยนข้อความ
+                    $("#col1 p").text("My Lab04 jQuery DOM Example");
+
+                    // 2. เปลี่ยนสีตามชื่อสี
+                    $("#colorlist li").each(function() {
+                        var colorName = $(this).text().trim().toLowerCase();
+                        $(this).css("color", colorName);
+                    });
+
+                    // 3. เปลี่ยน Dog และ Cat เป็นรูปภาพ (เช็กชื่อไฟล์และนามสกุลให้ตรงกับในเครื่อง)
+                    var animals = $("#animallist li");
+                    animals.eq(0).html('<img src="1.jpg" alt="Dog" width="100">');
+                    animals.eq(1).html('<img src="2.jpg" alt="Cat" width="100">');
+
+                    // 4. เพิ่มรูปหนู
+                    if ($("#animallist li").length < 3) {
+                        $("#animallist").append('<li><img src="3.jpg" alt="Rat" width="100"></li>');
+                    }
+                });
+            });
+        </script>
+	</body>
+</html>
